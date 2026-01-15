@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexCorp | Bufete Jurídico de Excelencia - Despacho de Abogados</title>
+    
+    <!-- Meta Tags Premium -->
+    <meta name="description" content="Bufete jurídico de excelencia con especialistas en derecho corporativo, penal, civil y laboral. Soluciones legales integrales para empresas y particulares.">
+    <meta name="keywords" content="abogados corporativos, despacho jurídico, derecho penal, derecho laboral, asesoría legal, bufete de abogados, abogados especializados">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="LexCorp | Bufete Jurídico de Excelencia">
+    <meta property="og:description" content="Soluciones legales integrales con un equipo de abogados especializados en todas las ramas del derecho.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LegalService",
+      "name": "LexCorp Bufete Jurídico",
+      "description": "Bufete jurídico de excelencia con especialistas en derecho corporativo, penal, civil y laboral",
+      "url": "https://lexcorp.com",
+      "telephone": "+522382092100",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Paseo de la Reforma 115",
+        "addressLocality": "Ciudad de México",
+        "addressRegion": "CDMX",
+        "postalCode": "06600",
+        "addressCountry": "MX"
+      },
+      "openingHours": [
+        "Mo-Fr 09:00-19:00",
+        "Sa 09:00-14:00"
+      ],
+      "priceRange": "$$$$",
+      "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+    }
+    </script>
+
+    <!-- Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        :root {
+            --bronze: #CD7F32;
+            --bronze-light: #E8B796;
+            --bronze-dark: #8B4513;
+            --navy: #0A1F44;
+            --navy-light: #1E3A8A;
+            --ivory: #FFFFF0;
+            --ivory-dark: #F5F5DC;
+            --charcoal: #2C3E50;
+            --sage: #87A96B;
+            --sage-light: #C1D8AC;
+            --white: #FFFFFF;
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-bronze: 0 20px 60px rgba(205, 127, 50, 0.3);
+            --shadow-navy: 0 20px 60px rgba(10, 31, 68, 0.2);
+            --gradient-bronze: linear-gradient(135deg, #CD7F32 0%, #E8B796 100%);
+            --gradient-navy: linear-gradient(135deg, #0A1F44 0%, #1E3A8A 100%);
+            --gradient-ivory: linear-gradient(135deg, #FFFFF0 0%, #F5F5DC 100%);
+            --gradient-sage: linear-gradient(135deg, #87A96B 0%, #C1D8AC 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--ivory);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4, h5, .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .section-title, .premium-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header Legal */
+        .header-legal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgba(10, 31, 68, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 3rem;
+            border-bottom: 2px solid var(--bronze);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header-legal.scrolled {
+            padding: 0.8rem 3rem;
+            background: rgba(10, 31, 68, 0.98);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-legal {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--ivory);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+        }
+
+        .logo-legal i {
+            color: var(--bronze);
+            font-size: 2.5rem;
+        }
+
+        .logo-badge {
+            position: absolute;
+            right: -90px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-bronze);
+            color: var(--navy);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+        }
+
+        .nav-legal {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link-legal {
+            color: var(--ivory);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link-legal::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-bronze);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link-legal:hover {
+            color: var(--bronze-light);
+        }
+
+        .nav-link-legal:hover::after {
+            width: 100%;
+        }
+
+        .consult-button {
+            background: var(--gradient-bronze);
+            color: var(--navy);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: var(--shadow-bronze);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consult-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .consult-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 50px rgba(205, 127, 50, 0.4);
+        }
+
+        .consult-button:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Legal - Diseño Único */
+        .hero-legal {
+            min-height: 100vh;
+            background: linear-gradient(rgba(10, 31, 68, 0.85), rgba(10, 31, 68, 0.9)), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content-legal {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            position: relative;
+        }
+
+        .hero-badge-legal {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 240, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--bronze-light);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(205, 127, 50, 0.3);
+            animation: pulse-bronze 2s infinite;
+        }
+
+        @keyframes pulse-bronze {
+            0% {
+                box-shadow: 0 0 0 0 rgba(205, 127, 50, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(205, 127, 50, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(205, 127, 50, 0);
+            }
+        }
+
+        .hero-title-legal {
+            font-size: 4rem;
+            color: var(--ivory);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .hero-title-legal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-bronze);
+        }
+
+        .hero-subtitle-legal {
+            font-size: 1.4rem;
+            color: var(--bronze-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats-legal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item-legal {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 240, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(205, 127, 50, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item-legal:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 240, 0.1);
+        }
+
+        .stat-number-legal {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--bronze);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .stat-label-legal {
+            color: var(--ivory);
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-visual:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Sección de Valores - Diseño Único */
+        .values-section {
+            padding: 8rem 3rem;
+            background: var(--ivory);
+            position: relative;
+        }
+
+        .values-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border-top: 5px solid transparent;
+        }
+
+        .value-card:nth-child(1) {
+            border-top-color: var(--bronze);
+        }
+
+        .value-card:nth-child(2) {
+            border-top-color: var(--navy);
+        }
+
+        .value-card:nth-child(3) {
+            border-top-color: var(--sage);
+        }
+
+        .value-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            position: relative;
+            background: var(--ivory);
+        }
+
+        .value-card:nth-child(1) .value-icon {
+            color: var(--bronze);
+            border: 2px solid var(--bronze);
+        }
+
+        .value-card:nth-child(2) .value-icon {
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .value-card:nth-child(3) .value-icon {
+            color: var(--sage);
+            border: 2px solid var(--sage);
+        }
+
+        .value-title {
+            font-size: 1.8rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .value-description {
+            color: var(--charcoal);
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Sección de Áreas de Práctica - Diseño Único */
+        .practice-areas {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            position: relative;
+        }
+
+        .areas-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .area-card {
+            background: rgba(255, 255, 240, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 240, 0.2);
+        }
+
+        .area-card:hover {
+            background: rgba(255, 255, 240, 0.15);
+            transform: translateY(-10px);
+            border-color: var(--bronze);
+        }
+
+        .area-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-bronze);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--navy);
+        }
+
+        .area-title {
+            font-size: 1.5rem;
+            color: var(--ivory);
+            margin-bottom: 1rem;
+        }
+
+        .area-description {
+            color: var(--bronze-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Sección de Equipo - Diseño Único */
+        .team-section {
+            padding: 8rem 3rem;
+            background: var(--ivory);
+        }
+
+        .team-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .team-image {
+            height: 300px;
+            background: var(--gradient-navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-position {
+            color: var(--bronze);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .team-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .specialty-tag {
+            background: var(--ivory-dark);
+            color: var(--navy);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Sección de Contacto - Diseño Único */
+        .contact-section {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contact-info {
+            padding: 4rem;
+            background: var(--navy);
+            color: white;
+        }
+
+        .contact-form-container {
+            padding: 4rem;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .contact-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-bronze);
+        }
+
+        .contact-details {
+            margin-top: 3rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail i {
+            color: var(--bronze);
+            font-size: 1.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .contact-detail h4 {
+            color: var(--bronze-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail p {
+            color: rgba(255, 255, 240, 0.9);
+        }
+
+        .form-group-legal {
+            margin-bottom: 2rem;
+        }
+
+        .form-label-legal {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+
+        .form-input-legal {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input-legal:focus {
+            outline: none;
+            border-color: var(--bronze);
+            box-shadow: 0 0 0 3px rgba(205, 127, 50, 0.1);
+        }
+
+        textarea.form-input-legal {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn-legal {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-bronze);
+            color: var(--navy);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .submit-btn-legal:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-bronze);
+        }
+
+        /* Sección de Proceso - Diseño Único */
+        .process-section {
+            padding: 8rem 3rem;
+            background: var(--ivory);
+        }
+
+        .process-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            left: 100px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-bronze);
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 3rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-bronze);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--navy);
+            font-weight: 700;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            color: var(--charcoal);
+            line-height: 1.8;
+        }
+
+        /* Sección de Testimonios - Diseño Único */
+        .testimonials-legal {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            position: relative;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card-legal {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card-legal:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-card-legal::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(205, 127, 50, 0.1);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .testimonial-content-legal {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author-legal {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .author-avatar-legal {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-bronze);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--navy);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .author-info-legal h4 {
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        .author-info-legal p {
+            color: var(--bronze);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Banner de Contacto Rápido */
+        .quick-contact-banner {
+            background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-dark) 100%);
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quick-contact-title {
+            font-size: 3rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-contact-number {
+            font-size: 3.5rem;
+            color: var(--navy);
+            font-weight: 900;
+            margin: 2rem 0;
+            display: block;
+            text-shadow: 2px 2px 0 var(--bronze-light);
+        }
+
+        .contact-button-large {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 1.5rem 4rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(10, 31, 68, 0.3);
+            text-decoration: none;
+        }
+
+        .contact-button-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(10, 31, 68, 0.4);
+            color: white;
+        }
+
+        /* Footer Legal */
+        .footer-legal {
+            background: var(--navy);
+            color: white;
+            padding: 6rem 3rem 3rem;
+            position: relative;
+        }
+
+        .footer-content-legal {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo-legal {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo-legal i {
+            color: var(--bronze);
+        }
+
+        .footer-description-legal {
+            color: rgba(255, 255, 240, 0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links-legal {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link-legal {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 240, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link-legal:hover {
+            background: var(--bronze);
+            color: var(--navy);
+            transform: translateY(-5px);
+        }
+
+        .footer-heading-legal {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-heading-legal::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--bronze);
+        }
+
+        .footer-links-legal {
+            list-style: none;
+        }
+
+        .footer-links-legal li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links-legal a {
+            color: rgba(255, 255, 240, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links-legal a:hover {
+            color: var(--bronze);
+            padding-left: 0.5rem;
+        }
+
+        .footer-bottom-legal {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 240, 0.1);
+            color: rgba(255, 255, 240, 0.6);
+        }
+
+        /* WhatsApp Legal */
+        .whatsapp-legal {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 9998;
+            transition: all 0.4s ease;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .whatsapp-legal:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        /* Animaciones */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-content-legal {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-visual {
+                height: 400px;
+            }
+            
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .values-grid,
+            .team-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content-legal {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-legal {
+                padding: 1rem;
+            }
+            
+            .nav-legal {
+                display: none;
+            }
+            
+            .hero-legal {
+                padding: 7rem 1rem 3rem;
+            }
+            
+            .hero-title-legal {
+                font-size: 2.8rem;
+            }
+            
+            .hero-stats-legal {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-section,
+            .practice-areas,
+            .team-section,
+            .contact-section,
+            .process-section,
+            .testimonials-legal {
+                padding: 4rem 1rem;
+            }
+            
+            .values-grid,
+            .areas-grid,
+            .team-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps::before {
+                left: 50px;
+            }
+            
+            .process-step {
+                gap: 1.5rem;
+            }
+            
+            .step-number {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            
+            .quick-contact-title {
+                font-size: 2.5rem;
+            }
+            
+            .quick-contact-number {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content-legal {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/522382092100" class="whatsapp-legal" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header Legal -->
+    <header class="header-legal" id="header-legal">
+        <div class="header-content">
+            <a href="#inicio" class="logo-legal">
+                <i class="fas fa-balance-scale"></i>
+                LexCorp
+                <div class="logo-badge">DESPACHO JURÍDICO</div>
+            </a>
+            
+            <nav class="nav-legal">
+                <a href="#inicio" class="nav-link-legal">Inicio</a>
+                <a href="#valores" class="nav-link-legal">Nuestros Valores</a>
+                <a href="#areas" class="nav-link-legal">Áreas de Práctica</a>
+                <a href="#equipo" class="nav-link-legal">Nuestro Equipo</a>
+                <a href="#proceso" class="nav-link-legal">Nuestro Proceso</a>
+                <a href="#contacto" class="nav-link-legal">Contacto</a>
+            </nav>
+            
+            <a href="#contacto" class="consult-button">
+                <i class="fas fa-phone"></i>
+                Consulta Gratuita
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section - Diseño Único -->
+    <section class="hero-legal" id="inicio">
+        <div class="hero-content-legal">
+            <div class="hero-text">
+                <div class="hero-badge-legal animate-on-scroll">
+                    <i class="fas fa-gem"></i>
+                    BUFETE JURÍDICO DE EXCELENCIA
+                </div>
+                
+                <h1 class="hero-title-legal animate-on-scroll">
+                    Soluciones Legales<br>
+                    con <span style="color: var(--bronze);">Resultados</span>
+                </h1>
+                
+                <p class="hero-subtitle-legal animate-on-scroll">
+                    Más de 20 años brindando asesoría legal estratégica a empresas y particulares. 
+                    Combinamos experiencia, innovación y dedicación para proteger sus intereses.
+                </p>
+                
+                <div class="hero-stats-legal animate-on-scroll">
+                    <div class="stat-item-legal">
+                        <div class="stat-number-legal">95%</div>
+                        <div class="stat-label-legal">TASA DE ÉXITO EN CASOS</div>
+                    </div>
+                    <div class="stat-item-legal">
+                        <div class="stat-number-legal">25+</div>
+                        <div class="stat-label-legal">AÑOS DE EXPERIENCIA</div>
+                    </div>
+                </div>
+                
+                <a href="#contacto" class="consult-button animate-on-scroll" style="margin-top: 2rem; display: inline-flex;">
+                    <i class="fas fa-calendar-check"></i>
+                    Solicitar Consulta Inicial
+                </a>
+            </div>
+            
+            <div class="hero-visual animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Despacho de Abogados">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Valores - Diseño Único -->
+    <section class="values-section" id="valores">
+        <div class="values-container">
+            <h2 class="section-title animate-on-scroll" style="text-align: center; font-size: 3rem; color: var(--navy); margin-bottom: 1rem;">
+                Nuestros Valores
+            </h2>
+            <p class="form-subtitle-premium animate-on-scroll" style="text-align: center; max-width: 700px; margin: 0 auto 4rem;">
+                Los principios que guían nuestra práctica legal y garantizan la excelencia en cada caso
+            </p>
+            
+            <div class="values-grid">
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="value-title">Excelencia Profesional</h3>
+                    <p class="value-description">
+                        Mantenemos los más altos estándares de calidad en cada aspecto de nuestra práctica legal, 
+                        con especialización constante y actualización permanente.
+                    </p>
+                </div>
+                
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="value-title">Confidencialidad Absoluta</h3>
+                    <p class="value-description">
+                        Su información está protegida bajo el más estricto secreto profesional. 
+                        Implementamos protocolos de seguridad para garantizar su privacidad.
+                    </p>
+                </div>
+                
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="value-title">Enfoque en Resultados</h3>
+                    <p class="value-description">
+                        Nos concentramos en alcanzar los mejores resultados posibles para cada cliente, 
+                        con estrategias personalizadas y atención meticulosa a cada detalle.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Áreas de Práctica - Diseño Único -->
+    <section class="practice-areas" id="areas">
+        <div class="areas-container">
+            <h2 class="section-title animate-on-scroll" style="text-align: center; font-size: 3rem; color: var(--ivory); margin-bottom: 1rem;">
+                Áreas de Práctica
+            </h2>
+            <p class="form-subtitle-premium animate-on-scroll" style="text-align: center; max-width: 700px; margin: 0 auto 4rem; color: var(--bronze-light);">
+                Especialización en todas las ramas del derecho para ofrecer soluciones integrales
+            </p>
+            
+            <div class="areas-grid">
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Penal</h3>
+                    <p class="area-description">
+                        Defensa especializada en procesos penales, asesoría en delitos económicos, 
+                        corporativos y protección de derechos fundamentales.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Corporativo</h3>
+                    <p class="area-description">
+                        Asesoría en constitución de empresas, fusiones, adquisiciones, 
+                        gobierno corporativo y compliance regulatorio.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Laboral</h3>
+                    <p class="area-description">
+                        Representación en conflictos laborales, asesoría en contratación, 
+                        despidos, negociación colectiva y prevención de riesgos.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Civil</h3>
+                    <p class="area-description">
+                        Contratos, propiedad, responsabilidad civil, sucesiones, 
+                        familia y todo tipo de litigios en materia civil.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Mercantil</h3>
+                    <p class="area-description">
+                        Asesoría en operaciones comerciales, contratos mercantiles, 
+                        concursos mercantiles y resolución de controversias comerciales.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Internacional</h3>
+                    <p class="area-description">
+                        Asistencia en transacciones internacionales, inversión extranjera, 
+                        comercio exterior y solución de controversias transfronterizas.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-trademark"></i>
+                    </div>
+                    <h3 class="area-title">Propiedad Intelectual</h3>
+                    <p class="area-description">
+                        Registro y protección de marcas, patentes, derechos de autor, 
+                        secretos industriales y litigios de propiedad intelectual.
+                    </p>
+                </div>
+                
+                <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Inmobiliario</h3>
+                    <p class="area-description">
+                        Transacciones inmobiliarias, desarrollo de proyectos, 
+                       <div class="area-card animate-on-scroll">
+                    <div class="area-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="area-title">Derecho Inmobiliario</h3>
+                    <p class="area-description">
+                        Transacciones inmobiliarias, desarrollo de proyectos, 
+                        contratos de arrendamiento y litigios de propiedad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Equipo - Diseño Único -->
+    <section class="team-section" id="equipo">
+        <div class="team-container">
+            <h2 class="section-title animate-on-scroll" style="text-align: center; font-size: 3rem; color: var(--navy); margin-bottom: 1rem;">
+                Nuestro Equipo de Abogados
+            </h2>
+            <p class="form-subtitle-premium animate-on-scroll" style="text-align: center; max-width: 700px; margin: 0 auto 4rem;">
+                Profesionales especializados con trayectoria comprobada en sus respectivas áreas
+            </p>
+            
+            <div class="team-grid">
+                <!-- Abogado 1 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Eduardo Martínez">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Dr. Eduardo Martínez</h3>
+                        <p class="team-position">Socio Fundador</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Especialista en Derecho Corporativo y Financiero con más de 25 años de experiencia.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Derecho Corporativo</span>
+                            <span class="specialty-tag">Fusiones y Adquisiciones</span>
+                            <span class="specialty-tag">Financiero</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abogado 2 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dra. Valeria Sánchez">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Dra. Valeria Sánchez</h3>
+                        <p class="team-position">Socia Penalista</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Experta en Derecho Penal Económico y Defensa de Derechos Fundamentales.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Derecho Penal</span>
+                            <span class="specialty-tag">Derechos Humanos</span>
+                            <span class="specialty-tag">Procesal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abogado 3 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lic. Roberto Mendoza">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Lic. Roberto Mendoza</h3>
+                        <p class="team-position">Socio Laboralista</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Especialista en Derecho Laboral y Seguridad Social con 18 años de experiencia.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Derecho Laboral</span>
+                            <span class="specialty-tag">Seguridad Social</span>
+                            <span class="specialty-tag">Negociación</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abogado 4 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dra. Ana Cristina Rodríguez">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Dra. Ana Cristina Rodríguez</h3>
+                        <p class="team-position">Socia Civilista</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Especialista en Derecho Civil, Familia y Sucesiones con 15 años de experiencia.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Derecho Civil</span>
+                            <span class="specialty-tag">Familia</span>
+                            <span class="specialty-tag">Sucesiones</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abogado 5 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1551836026-d5c2c76e17a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lic. Miguel Torres">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Lic. Miguel Torres</h3>
+                        <p class="team-position">Socio Inmobiliario</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Experto en Derecho Inmobiliario y Desarrollo de Proyectos con 12 años de experiencia.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Inmobiliario</span>
+                            <span class="specialty-tag">Urbanístico</span>
+                            <span class="specialty-tag">Contratos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Abogado 6 -->
+                <div class="team-card animate-on-scroll">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dra. Sofía Ramírez">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Dra. Sofía Ramírez</h3>
+                        <p class="team-position">Socia Internacionalista</p>
+                        <p style="color: var(--charcoal); margin-bottom: 1rem;">
+                            Especialista en Derecho Internacional y Comercio Exterior con 10 años de experiencia.
+                        </p>
+                        <div class="team-specialties">
+                            <span class="specialty-tag">Internacional</span>
+                            <span class="specialty-tag">Comercio Exterior</span>
+                            <span class="specialty-tag">Inversiones</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Proceso - Diseño Único -->
+    <section class="process-section" id="proceso">
+        <div class="process-container">
+            <h2 class="section-title animate-on-scroll" style="text-align: center; font-size: 3rem; color: var(--navy); margin-bottom: 1rem;">
+                Nuestro Proceso de Trabajo
+            </h2>
+            <p class="form-subtitle-premium animate-on-scroll" style="text-align: center; max-width: 700px; margin: 0 auto 4rem;">
+                Una metodología estructurada que garantiza resultados efectivos en cada caso
+            </p>
+            
+            <div class="process-steps">
+                <!-- Paso 1 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Consulta Inicial</h3>
+                        <p class="step-description">
+                            Evaluamos su situación jurídica sin costo. Analizamos documentos, 
+                            entendemos sus objetivos y determinamos la viabilidad del caso.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Paso 2 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Análisis Estratégico</h3>
+                        <p class="step-description">
+                            Nuestro equipo de especialistas analiza en profundidad su caso 
+                            y desarrolla una estrategia legal personalizada para alcanzar sus objetivos.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Paso 3 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Representación Legal</h3>
+                        <p class="step-description">
+                            Implementamos la estrategia con precisión y dedicación. 
+                            Mantenemos comunicación constante y transparente sobre cada avance.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Paso 4 -->
+                <div class="process-step animate-on-scroll">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Resolución y Seguimiento</h3>
+                        <p class="step-description">
+                            Trabajamos hasta alcanzar la solución óptima. 
+                            Realizamos seguimiento post-resolución para garantizar la ejecución efectiva.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Testimonios - Diseño Único -->
+    <section class="testimonials-legal" id="testimonios">
+        <div class="testimonials-container">
+            <h2 class="section-title animate-on-scroll" style="text-align: center; font-size: 3rem; color: var(--ivory); margin-bottom: 1rem;">
+                Casos de Éxito
+            </h2>
+            <p class="form-subtitle-premium animate-on-scroll" style="text-align: center; max-width: 700px; margin: 0 auto 4rem; color: var(--bronze-light);">
+                Lo que dicen nuestros clientes sobre nuestra representación legal
+            </p>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonio 1 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "El equipo de LexCorp defendió exitosamente a nuestra empresa en un complejo 
+                        litigio comercial internacional. Su expertise y dedicación fueron fundamentales 
+                        para obtener un resultado favorable de $15 millones en daños y perjuicios."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">CG</div>
+                        <div class="author-info-legal">
+                            <h4>Carlos Gutiérrez</h4>
+                            <p>CEO - TechCorp Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 2 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "Cuando enfrenté acusaciones penales injustas, el Dr. Martínez y su equipo 
+                        demostraron profesionalismo excepcional. Su estrategia de defensa logró la 
+                        absolución completa. Definitivamente los mejores abogados penales."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">AM</div>
+                        <div class="author-info-legal">
+                            <h4>Alejandro Méndez</h4>
+                            <p>Empresario del Sector Financiero</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 3 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "La asesoría en la fusión de nuestra empresa fue impecable. LexCorp no solo 
+                        manejó todos los aspectos legales, sino que también anticipó riesgos y 
+                        optimizó la estructura corporativa. Resultados superiores a lo esperado."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">LR</div>
+                        <div class="author-info-legal">
+                            <h4>Laura Ríos</h4>
+                            <p>Directora - Grupo Industrial Ríos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 4 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "En un conflicto laboral complejo con 50 empleados, el Lic. Mendoza negoció 
+                        un acuerdo beneficioso para todas las partes. Su conocimiento del derecho 
+                        laboral y habilidades de negociación son excepcionales."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">VM</div>
+                        <div class="author-info-legal">
+                            <h4>Verónica Morales</h4>
+                            <p>Gerente de RH - Cadena de Restaurantes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 5 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "La Dra. Rodríguez manejó el proceso sucesorio de mi familia con sensibilidad 
+                        y profesionalismo. Complejo pero eficiente, resolvió disputas familiares y 
+                        optimizó la distribución de bienes. Totalmente recomendable."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">FM</div>
+                        <div class="author-info-legal">
+                            <h4>Fernanda Martínez</h4>
+                            <p>Cliente Particular</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 6 -->
+                <div class="testimonial-card-legal animate-on-scroll">
+                    <div class="testimonial-content-legal">
+                        "Para nuestro desarrollo inmobiliario de $200M, el Lic. Torres manejó toda 
+                        la estructura legal, permisos y contratos. Su atención al detalle nos evitó 
+                        múltiples problemas y retrasos. Socio estratégico indispensable."
+                    </div>
+                    <div class="testimonial-author-legal">
+                        <div class="author-avatar-legal">JP</div>
+                        <div class="author-info-legal">
+                            <h4>Javier Pérez</h4>
+                            <p>Desarrollador Inmobiliario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto - Diseño Único -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-container">
+            <!-- Información de Contacto -->
+            <div class="contact-info">
+                <h2 class="contact-title">Contacte a Nuestros Abogados</h2>
+                <p style="color: var(--bronze-light); margin-top: 1.5rem; line-height: 1.8;">
+                    Estamos aquí para escuchar su caso y ofrecerle la mejor solución legal. 
+                    La consulta inicial es gratuita y confidencial.
+                </p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Nuestra Oficina</h4>
+                            <p>Paseo de la Reforma 115<br>Col. Tabacalera, Cuauhtémoc<br>Ciudad de México, 06600</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfonos</h4>
+                            <p>+52 55 1234 5678<br>+52 55 8765 4321</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Correo Electrónico</h4>
+                            <p>consultas@lexcorp.com<br>emergencias@lexcorp.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 9:00 AM - 7:00 PM<br>Sábados: 9:00 AM - 2:00 PM<br>Emergencias: 24/7</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem;">
+                    <h4 style="color: var(--bronze-light); margin-bottom: 1rem;">Síganos</h4>
+                    <div class="social-links-legal">
+                        <a href="#" class="social-link-legal"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link-legal"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link-legal"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/522382092100" class="social-link-legal"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario de Contacto -->
+            <div class="contact-form-container">
+                <h2 class="section-title" style="color: var(--navy); margin-bottom: 1rem; font-size: 2.5rem;">
+                    Solicite su Consulta
+                </h2>
+                <p style="color: var(--charcoal); margin-bottom: 3rem;">
+                    Complete el formulario y un especialista se comunicará con usted en menos de 24 horas.
+                </p>
+                
+                <form id="contact-form-legal">
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Nombre Completo *</label>
+                        <input type="text" class="form-input-legal" placeholder="Su nombre y apellidos" required>
+                    </div>
+                    
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Teléfono *</label>
+                        <input type="tel" class="form-input-legal" placeholder="Su número de contacto" required>
+                    </div>
+                    
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Correo Electrónico *</label>
+                        <input type="email" class="form-input-legal" placeholder="Su email" required>
+                    </div>
+                    
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Empresa (si aplica)</label>
+                        <input type="text" class="form-input-legal" placeholder="Nombre de su empresa">
+                    </div>
+                    
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Área de Interés *</label>
+                        <select class="form-input-legal" required>
+                            <option value="">Seleccione el área legal</option>
+                            <option value="penal">Derecho Penal</option>
+                            <option value="corporativo">Derecho Corporativo</option>
+                            <option value="laboral">Derecho Laboral</option>
+                            <option value="civil">Derecho Civil</option>
+                            <option value="mercantil">Derecho Mercantil</option>
+                            <option value="internacional">Derecho Internacional</option>
+                            <option value="propiedad">Propiedad Intelectual</option>
+                            <option value="inmobiliario">Derecho Inmobiliario</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group-legal">
+                        <label class="form-label-legal">Descripción del Caso *</label>
+                        <textarea class="form-input-legal" placeholder="Describa brevemente su situación legal" required></textarea>
+                    </div>
+                    
+                    <div class="form-group-legal" style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: flex-start; gap: 0.8rem; cursor: pointer;">
+                            <input type="checkbox" style="margin-top: 0.3rem;" required>
+                            <span style="font-size: 0.9rem; color: var(--charcoal);">
+                                Acepto la política de privacidad y autorizo el tratamiento de mis datos 
+                                personales para recibir asesoría legal.
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn-legal">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Solicitud de Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner de Contacto Rápido -->
+    <section class="quick-contact-banner">
+        <div class="quick-contact-content">
+            <h2 class="quick-contact-title">¿NECESITA ASESORÍA LEGAL INMEDIATA?</h2>
+            <p style="color: var(--navy); font-size: 1.2rem; margin-bottom: 2rem;">
+                Nuestro equipo de abogados está disponible para atender emergencias legales 
+                las 24 horas del día, los 7 días de la semana.
+            </p>
+            
+            <span class="quick-contact-number">
+                <i class="fas fa-phone" style="font-size: 3rem; vertical-align: middle; margin-right: 1rem;"></i>
+                55 1234 5678
+            </span>
+            
+            <div style="margin-top: 3rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:+525512345678" class="contact-button-large">
+                    <i class="fas fa-phone-alt"></i>
+                    Llamar Ahora
+                </a>
+                <a href="https://wa.me/522382092100" class="contact-button-large" style="background: #25D366; color: white;">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Urgente
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Legal -->
+    <footer class="footer-legal">
+        <div class="footer-content-legal">
+            <div>
+                <div class="footer-logo-legal">
+                    <i class="fas fa-balance-scale"></i>
+                    LexCorp
+                </div>
+                <p class="footer-description-legal">
+                    Bufete jurídico de excelencia con más de 25 años de experiencia. 
+                    Ofrecemos soluciones legales integrales con los más altos estándares 
+                    de calidad y profesionalismo.
+                </p>
+                <div class="social-links-legal">
+                    <a href="#" class="social-link-legal"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link-legal"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link-legal"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/522382092100" class="social-link-legal"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading-legal">Enlaces Rápidos</h3>
+                <ul class="footer-links-legal">
+                    <li><a href="#inicio"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#areas"><i class="fas fa-chevron-right"></i> Áreas de Práctica</a></li>
+                    <li><a href="#equipo"><i class="fas fa-chevron-right"></i> Nuestro Equipo</a></li>
+                    <li><a href="#proceso"><i class="fas fa-chevron-right"></i> Nuestro Proceso</a></li>
+                    <li><a href="#testimonios"><i class="fas fa-chevron-right"></i> Casos de Éxito</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading-legal">Áreas Legales</h3>
+                <ul class="footer-links-legal">
+                    <li><a href="#areas"><i class="fas fa-gavel"></i> Derecho Penal</a></li>
+                    <li><a href="#areas"><i class="fas fa-landmark"></i> Derecho Corporativo</a></li>
+                    <li><a href="#areas"><i class="fas fa-users"></i> Derecho Laboral</a></li>
+                    <li><a href="#areas"><i class="fas fa-home"></i> Derecho Civil</a></li>
+                    <li><a href="#areas"><i class="fas fa-globe"></i> Derecho Internacional</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading-legal">Información Legal</h3>
+                <ul class="footer-links-legal">
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Aviso de Privacidad</a></li>
+                    <li><a href="#"><i class="fas fa-balance-scale"></i> Términos y Condiciones</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Política de Confidencialidad</a></li>
+                    <li><i class="fas fa-certificate"></i> <strong>Licencia:</strong> Barra Mexicana 2024</li>
+                    <li><i class="fas fa-award"></i> <strong>Certificación:</strong> ISO 9001:2015</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom-legal">
+            <p>&copy; 2024 LexCorp Bufete Jurídico de Excelencia. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Desarrollado por Impulso Digital | Agencia de Marketing para Despachos Jurídicos
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header scroll effect
+            const header = document.getElementById('header-legal');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Form submission
+            document.getElementById('contact-form-legal').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Create WhatsApp message
+                const whatsappMessage = 
+                    `*CONSULTA LEGAL - LEXCORP*%0A%0A` +
+                    `*Nombre:* ${data['name'] || 'No especificado'}%0A` +
+                    `*Teléfono:* ${data['phone'] || 'No especificado'}%0A` +
+                    `*Email:* ${data['email'] || 'No especificado'}%0A` +
+                    `*Empresa:* ${data['company'] || 'No aplica'}%0A` +
+                    `*Área Legal:* ${data['area'] || 'No especificado'}%0A` +
+                    `*Descripción:* ${data['description'] || 'Sin descripción'}%0A%0A` +
+                    `Solicitud enviada desde el sitio web de LexCorp.`;
+                
+                const whatsappNumber = '522382092100';
+                
+                // Show confirmation
+                Swal.fire({
+                    title: '¡Consulta Enviada!',
+                    html: `
+                        <p>Su solicitud ha sido recibida correctamente.</p>
+                        <p><strong>Un abogado especializado se comunicará con usted en menos de 24 horas.</strong></p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">
+                            ¿Desea contactarnos inmediatamente por WhatsApp?
+                        </p>
+                    `,
+                    icon: 'success',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, contactar por WhatsApp',
+                    cancelButtonText: 'No, gracias',
+                    confirmButtonColor: '#25D366',
+                    cancelButtonColor: '#0A1F44'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+                    }
+                });
+                
+                // Reset form
+                this.reset();
+            });
+
+            // Animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Add emergency phone click tracking
+            document.querySelectorAll('a[href^="tel:"]').forEach(phoneLink => {
+                phoneLink.addEventListener('click', function() {
+                    // You can add analytics tracking here
+                    console.log('Emergency phone call initiated:', this.href);
+                });
+            });
+
+            // Add WhatsApp click tracking
+            document.querySelectorAll('a[href*="whatsapp"]').forEach(whatsappLink => {
+                whatsappLink.addEventListener('click', function() {
+                    // You can add analytics tracking here
+                    console.log('WhatsApp contact initiated:', this.href);
+                });
+            });
+
+            // Add consultation button animation
+            const consultButtons = document.querySelectorAll('.consult-button');
+            consultButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.05)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add team card hover effect enhancement
+            const teamCards = document.querySelectorAll('.team-card');
+            teamCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const image = this.querySelector('.team-image img');
+                    if (image) {
+                        image.style.transform = 'scale(1.1)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const image = this.querySelector('.team-image img');
+                    if (image) {
+                        image.style.transform = 'scale(1)';
+                    }
+                });
+            });
+
+            // Add value card animation on hover
+            const valueCards = document.querySelectorAll('.value-card');
+            valueCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.value-icon');
+                    if (icon) {
+                        icon.style.transform = 'rotate(15deg) scale(1.1)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.value-icon');
+                    if (icon) {
+                        icon.style.transform = 'rotate(0) scale(1)';
+                    }
+                });
+            });
+        });
+
+        // Add scroll to top button
+        const scrollToTopButton = document.createElement('button');
+        scrollToTopButton.innerHTML = '<i class="fas fa-chevron-up"></i>';
+        scrollToTopButton.style.cssText = `
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-bronze);
+            color: var(--navy);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 9997;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        `;
+
+        document.body.appendChild(scrollToTopButton);
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollToTopButton.style.opacity = '1';
+                scrollToTopButton.style.transform = 'translateY(0)';
+            } else {
+                scrollToTopButton.style.opacity = '0';
+                scrollToTopButton.style.transform = 'translateY(20px)';
+            }
+        });
+
+        // Scroll to top functionality
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
